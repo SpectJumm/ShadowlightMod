@@ -20,16 +20,19 @@ float uSaturation;
 float4 uSourceRect;
 float2 uZoom;
 
-float4 BWShader(float4 sampleColor : COLOR, float2 coords : TEXCOORD0) : COLOR0
+float4 HotColdAlternation(float4 sampleColor : COLOR0, float2 coords : TEXCOORD0) : COLOR
 {
     float4 color = tex2D(uImage0, coords);
-    // this doesn't work rn
+    
+    sampleColor = float4(abs(sin(uTime)), 0.0, abs(cos(uTime)), 1.0);
+
+    return color * sampleColor * uOpacity;
 }
 
 technique Technique1
 {
-    pass BWshader
+    pass HotColdAlternation
     {
-        PixelShader = compile ps_2_0 BWShader();
+        PixelShader = compile ps_2_0 HotColdAlternation();
     }
 }

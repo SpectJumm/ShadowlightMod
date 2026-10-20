@@ -37,21 +37,24 @@ namespace ShadowlightMod
                 // If your dye takes specific parameters such as color, you can append them after binding the shader.
                 // Reference https://github.com/tModLoader/tModLoader/wiki/Expert-Shader-Guide if you get stuck.
 
-                Asset<Effect> chromaticAberration = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/ChromaticAberration");
-
-                GameShaders.Armor.BindShader(ModContent.ItemType<TestDye>(), new ArmorShaderData(chromaticAberration, "ChromaticAberration"));
+            
                 Asset<Effect> anotherDye = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/Dyes/AnotherDye");
                 GameShaders.Armor.BindShader(ModContent.ItemType<BSDye>(), new ArmorShaderData(anotherDye, "SomeBullshit"));
                 // Reminder to self: you don't need to do a .UseImage() if it's just gonna be a dye because you can assign the image in the dye code.
+                Asset<Effect> HotColdDye = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/Dyes/HotColdDye");
+                GameShaders.Armor.BindShader(ModContent.ItemType<TestDye>(), new ArmorShaderData(HotColdDye, "HotColdDye"));
 
                 Asset<Effect> FirstScreenShader = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/FirstScreenShader");
                 Filters.Scene["ShadowlightMod:FirstScreenShader"] = new Filter(new ScreenShaderData(FirstScreenShader, "FirstScreenShader"), EffectPriority.VeryHigh);
-                Filters.Scene["ShadowlightMod:FirstScreenShader"].GetShader().UseColor(Color.Blue); // controls tint color
+                Filters.Scene["ShadowlightMod:FirstScreenShader"].GetShader().UseColor(Color.Yellow); // controls tint color
                 Filters.Scene["ShadowlightMod:FirstScreenShader"].GetShader().UseOpacity(0.3f); // controls tint intensity
 
-                Asset<Effect> BWShader = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/BWShader");
-                Filters.Scene["ShadowlightMod:BWShader"] = new Filter(new ScreenShaderData(BWShader, "BWShader"), EffectPriority.VeryHigh);
+                // Asset<Effect> BWShader = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/BWShader");
+                // Filters.Scene["ShadowlightMod:BWShader"] = new Filter(new ScreenShaderData(BWShader, "BWShader"), EffectPriority.VeryHigh);
                 
+                Asset<Effect> HotColdAlternation = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/HotColdAlternation");
+                Filters.Scene["ShadowlightMod:HotColdAlternation"] = new Filter(new ScreenShaderData(HotColdAlternation, "HotColdAlternation"), EffectPriority.VeryHigh);
+                Filters.Scene["ShadowlightMod:HotColdAlternation"].GetShader().UseOpacity(1.0f); // controls tint intensity
             }
             #endregion Shaders
         }

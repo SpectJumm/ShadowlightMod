@@ -43,9 +43,9 @@ namespace ShadowlightMod.Items.Accessories
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
 			if (player.wingTime == 0f && player.TryingToHoverUp && player.statLife >= (player.statLifeMax2 / 100) + 1)
-			{
-				player.statLife -= player.statLifeMax2 / 500;
-				player.wingTime += 5;
+			{ // TODO: Need to patch bug where players with low max HP can be spared from the life collection and still get flight time
+				player.statLife -= player.statLifeMax2 / 100;
+				player.wingTime += 10;
 			}
 			else
 			{

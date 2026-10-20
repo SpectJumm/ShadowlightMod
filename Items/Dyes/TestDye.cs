@@ -20,8 +20,7 @@ namespace ShadowlightMod.Items.Dyes
                 // The following code creates an effect (shader) reference and associates it with this item's type Id.
                 GameShaders.Armor.BindShader(
                     Item.type,
-                    new ArmorShaderData(Mod.Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/ChromaticAberration"), "ChromaticAberration")
-                    .UseImage(Mod.Assets.Request<Texture2D>("Assets/Textures/Noise/PerlinNoise"))
+                    new ArmorShaderData(Mod.Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/Dyes/HotColdDye"), "HotColdDye")
                 );
             }
         }

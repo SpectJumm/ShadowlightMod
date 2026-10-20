@@ -35,9 +35,9 @@ namespace ShadowlightMod.ShadowlightPlayer
             if (dedServ) return;
 
             // If the filter is running but the player lacks the buff, turn it off
-            if (Filters.Scene["ShadowlightMod:FirstScreenShader"].IsActive() && !Player.HasBuff<TintBuff>())
+            if (Filters.Scene["ShadowlightMod:HotColdAlternation"].IsActive() && !Player.HasBuff<TintBuff>())
             {
-                Filters.Scene.Deactivate("ShadowlightMod:FirstScreenShader");
+                Filters.Scene.Deactivate("ShadowlightMod:HotColdAlternation");
             }
 
         }

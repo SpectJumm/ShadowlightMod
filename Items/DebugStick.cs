@@ -19,7 +19,7 @@ namespace ShadowlightMod.Items
             Item.color = Color.Purple;
             Item.noMelee = true;
             Item.buffType = ModContent.BuffType<TintBuff>();
-            Item.buffTime = 300;
+            Item.buffTime = 600;
         }
     }
 }
