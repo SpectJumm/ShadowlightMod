@@ -18,11 +18,9 @@ float2 uLegacyArmorSheetSize;
 
 float4 ArmorNoise(float4 sampleColor : COLOR0, float2 coords : TEXCOORD0) : COLOR0
 {
-    float4 color = tex2D(uImage0, coords);
-    float2 noiseCoords = (coords * uImageSize0 - uSourceRect.xy) / uImageSize1;
-    float4 noise = tex2D(uImage1, noiseCoords);
-    float luminosity = (color.r + color.g + color.b) / 3;
-    color.rgb = luminosity * noise.b * 2;
+    float4 myColor = tex2D(uImage0, coords);
+    float4 myTexture = tex2D(uImage1, coords + (uTime/100));
+    float4 color = myColor * myTexture;
     return color * sampleColor;
 }
 

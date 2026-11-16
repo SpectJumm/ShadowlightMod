@@ -14,7 +14,7 @@ namespace ShadowlightMod.Items.Armor.Vanity
         public override void SetDefaults()
         {
             Item.width = 26;
-            Item.height = 16;
+            Item.height = 17;
             Item.value = Item.sellPrice(0, 0, 10);
             Item.rare = ItemRarityID.Green;
             Item.vanity = true;
