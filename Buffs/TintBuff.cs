@@ -12,9 +12,9 @@ namespace ShadowlightMod.Buffs
         }
         public override void Update(Player player, ref int buffIndex)
         {
-            if (!Main.dedServ && !Filters.Scene["ShadowlightMod:HotColdAlternation"].IsActive())
+            if (!Main.dedServ && !Filters.Scene["ShadowlightMod:SinewaveDistortion"].IsActive())
             {
-                Filters.Scene.Activate("ShadowlightMod:HotColdAlternation");
+                Filters.Scene.Activate("ShadowlightMod:SinewaveDistortion");
             }
         }
     }

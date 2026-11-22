@@ -36,6 +36,7 @@ NPCs: {
 	TestBoss.DisplayName: Test Boss
 	ShadowlightMod.DisplayName: Deleted Blight
 	DeletedBlight.DisplayName: Deleted Blight
+	GorebringerKnight.DisplayName: Gorebringer Knight
 }
 
 Items: {

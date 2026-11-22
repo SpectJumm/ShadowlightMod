@@ -92,7 +92,7 @@ namespace ShadowlightMod.Projectiles.Ranged
         // If not found then returns null
         public NPC FindClosestNPC(float maxDetectDistance)
         {
-            NPC closestNPC = null;
+            NPC? closestNPC = null;
 
             // Using squared values in distance checks will let us skip square root calculations, drastically improving this method's speed.
             float sqrMaxDetectDistance = maxDetectDistance * maxDetectDistance;
@@ -115,7 +115,9 @@ namespace ShadowlightMod.Projectiles.Ranged
                 }
             }
 
+#pragma warning disable CS8603 // Possible null reference return.
             return closestNPC;
+#pragma warning restore CS8603 // Possible null reference return.
         }
 
         public bool IsValidTarget(NPC target)

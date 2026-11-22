@@ -39,6 +39,10 @@ namespace ShadowlightMod.ShadowlightPlayer
             {
                 Filters.Scene.Deactivate("ShadowlightMod:HotColdAlternation");
             }
+            if (Filters.Scene["ShadowlightMod:SinewaveDistortion"].IsActive() && !Player.HasBuff<TintBuff>())
+            {
+                Filters.Scene.Deactivate("ShadowlightMod:SinewaveDistortion");
+            }
 
         }
     }

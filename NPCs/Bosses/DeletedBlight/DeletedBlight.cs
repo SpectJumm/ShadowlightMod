@@ -37,7 +37,7 @@ namespace ShadowlightMod.NPCs.Bosses.DeletedBlight
         {
             NPC.width = 200;
             NPC.height = 200;
-            NPC.damage = 50;
+            NPC.damage = 250;
             NPC.defense = 20;
             NPC.lifeMax = 500000;
             NPC.HitSound = SoundID.NPCHit1;
@@ -128,12 +128,13 @@ namespace ShadowlightMod.NPCs.Bosses.DeletedBlight
 
             if (AttackTimer2 == 30) // After 30 ticks of bracing, dash towards the player
             {
+                CanAttack = true;
                 NPC.velocity = directionToTarget * 20f; // Adjust the speed of the dash
                 NPC.rotation = directionToTarget.ToRotation() - MathHelper.PiOver2; // Rotate the boss to face the player
                 SoundEngine.PlaySound(SoundID.Roar, NPC.position); // Play a roar sound when dashing
                 for (int i = 0; i < 8; i++)
                 {
-                    Vector2 shootDirection = new Vector2(10f, 0f).RotatedBy(MathHelper.ToRadians(i * 45));
+                    Vector2 shootDirection = new Vector2(10f, 0f).RotatedBy(MathHelper.ToRadians(i * 45)).RotatedBy(NPC.rotation);
                     Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, shootDirection, ProjectileID.DemonSickle, 100, 1f);
                 }
                 SoundEngine.PlaySound(SoundID.Item12, NPC.position); // Play a shooting sound
@@ -167,7 +168,7 @@ namespace ShadowlightMod.NPCs.Bosses.DeletedBlight
                 Vector2 directionToTarget = targetPlayer.Center - NPC.Center;
                 directionToTarget.Normalize();
                 CanAttack = false; // Prevent the boss from hitting cheapshots
-                Vector2 desiredPosition = targetPlayer.Center + new Vector2(0f, -630f); // Position above the player
+                Vector2 desiredPosition = targetPlayer.Center + new Vector2(0f, -830f); // Position above the player
                 NPC.Center = Vector2.Lerp(NPC.Center, desiredPosition, 0.07f); // Move towards the desired position
                 NPC.rotation = directionToTarget.ToRotation() - MathHelper.PiOver2; // Rotate the boss to face the player
             }
@@ -188,7 +189,7 @@ namespace ShadowlightMod.NPCs.Bosses.DeletedBlight
                     Vector2 shootDirection = Vector2.UnitX * 10f; // Adjust the speed of the projectile
                     Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, shootDirection, ModContent.ProjectileType<BlightedFeather>(), 100, 1f); // Shoot the BlightedFeather projectile
                     Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, shootDirection * -1, ModContent.ProjectileType<BlightedFeather>(), 100, 1f); // Shoot the BlightedFeather projectile                    
-                    SoundEngine.PlaySound(SoundID.Item12, NPC.position); // Play a shooting sound
+                    SoundEngine.PlaySound(SoundID.Item33, NPC.position); // Play a shooting sound
                 }
 
                 if (AttackTimer >= 140) // Reset the timer after a bit
