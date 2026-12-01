@@ -3,6 +3,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
 using System;
+using Humanizer;
 
 namespace ShadowlightMod.Projectiles.Summons
 {
@@ -15,14 +16,15 @@ namespace ShadowlightMod.Projectiles.Summons
         }
         public override void SetDefaults()
         {
-            Projectile.width = 26;
-            Projectile.height = 19;
-            Projectile.damage = 24;
-            Projectile.scale = 2f;
+            Projectile.width = 38;
+            Projectile.height = 38;
+            Projectile.damage = 34;
+            Projectile.scale = 1f;
+            Projectile.timeLeft = 900;
             Projectile.friendly = true; // Only controls if it deals damage to enemies on contact (more on that later)
             Projectile.minion = true; // Declares this as a minion (has many effects)
             Projectile.DamageType = DamageClass.Summon; // Declares the damage type (needed for it to deal damage)
-            Projectile.minionSlots = 0f; // Amount of slots this minion occupies from the total minion slots available to the player (more on that later)
+            Projectile.minionSlots = 0f; // It's a disposable summon, so I want it separate from minion slots
             Projectile.penetrate = 1; // Needed so the minion doesn't despawn on collision with enemies or tiles
             Projectile.tileCollide = false;
         }
@@ -50,19 +52,18 @@ namespace ShadowlightMod.Projectiles.Summons
             }
 
             Player owner = Main.player[Projectile.owner];
-
             if (!CheckActive(owner))
             {
                 return;
             }
 
-            // GeneralBehavior(owner, out Vector2 vectorToIdlePosition, out float distanceToIdlePosition);
+            GeneralBehavior(owner, out Vector2 vectorToIdlePosition, out float distanceToIdlePosition);
             SearchForTargets(owner, out bool foundTarget, out float distanceFromTarget, out Vector2 targetCenter);
-            //Movement(foundTarget, distanceFromTarget, targetCenter, distanceToIdlePosition, vectorToIdlePosition);
-            //Visuals();
+            Movement(foundTarget, distanceFromTarget, targetCenter, distanceToIdlePosition, vectorToIdlePosition);
+
+
         }
 
-        // This is the "active check", makes sure the minion is alive while the player is alive, and despawns if not
         private bool CheckActive(Player owner)
         {
             if (owner.dead || !owner.active)
@@ -74,10 +75,63 @@ namespace ShadowlightMod.Projectiles.Summons
                 return true;
             }
         }
+        private void GeneralBehavior(Player owner, out Vector2 vectorToIdlePosition, out float distanceToIdlePosition)
+        {
+            Vector2 idlePosition = owner.Center;
+            idlePosition.X -= (float)Math.Sin(48f);
+
+            // If your minion doesn't aimlessly move around when it's idle, you need to "put" it into the line of other summoned minions
+            // The index is projectile.minionPos
+            //float minionPositionOffsetX = (10 + Projectile.minionPos * 40) * -owner.direction;
+            //idlePosition.X += minionPositionOffsetX; // Go behind the player
+
+            // All of this code below this line is adapted from Spazmamini code (ID 388, aiStyle 66)
+
+            // Teleport to player if distance is too big
+            vectorToIdlePosition = idlePosition - Projectile.Center;
+            distanceToIdlePosition = vectorToIdlePosition.Length();
+
+            if (Main.myPlayer == owner.whoAmI && distanceToIdlePosition > 2000f)
+            {
+                // Whenever you deal with non-regular events that change the behavior or position drastically, make sure to only run the code on the owner of the projectile,
+                // and then set netUpdate to true
+                Projectile.position = idlePosition;
+                Projectile.velocity *= 0.2f;
+                Projectile.netUpdate = true;
+            }
+
+            // If your minion is flying, you want to do this independently of any conditions
+            //float overlapVelocity = 0.04f;
+
+            /* Fix overlap with other minions
+            foreach (var other in Main.ActiveProjectiles)
+            {
+                if (other.whoAmI != Projectile.whoAmI && other.owner == Projectile.owner && Math.Abs(Projectile.position.X - other.position.X) + Math.Abs(Projectile.position.Y - other.position.Y) < Projectile.width)
+                {
+                    if (Projectile.position.X < other.position.X)
+                    {
+                        Projectile.velocity.X -= overlapVelocity;
+                    }
+                    else
+                    {
+                        Projectile.velocity.X += overlapVelocity;
+                    }
+
+                    if (Projectile.position.Y < other.position.Y)
+                    {
+                        Projectile.velocity.Y -= overlapVelocity;
+                    }
+                    else
+                    {
+                        Projectile.velocity.Y += overlapVelocity;
+                    }
+                }
+            }*/
+        }
         private void SearchForTargets(Player owner, out bool foundTarget, out float distanceFromTarget, out Vector2 targetCenter)
         {
             // Starting search distance
-            distanceFromTarget = 1200f;
+            distanceFromTarget = 600f;
             targetCenter = Projectile.position;
             foundTarget = false;
 
@@ -88,7 +142,7 @@ namespace ShadowlightMod.Projectiles.Summons
                 float between = Vector2.Distance(npc.Center, Projectile.Center);
 
                 // Reasonable distance away so it doesn't target across multiple screens
-                if (between < 4000f)
+                if (between < 2000f)
                 {
                     distanceFromTarget = between;
                     targetCenter = npc.Center;
@@ -120,6 +174,7 @@ namespace ShadowlightMod.Projectiles.Summons
                     }
                 }
             }
+
             // friendly needs to be set to true so the minion can deal contact damage
             // friendly needs to be set to false so it doesn't damage things like target dummies while idling
             // Both things depend on if it has a target or not, so it's just one assignment here
@@ -137,13 +192,49 @@ namespace ShadowlightMod.Projectiles.Summons
                 // Minion has a target: attack (here, fly towards the enemy)
                 if (distanceFromTarget > 40f)
                 {
-                    // The immediate range around the target (so it doesn't latch onto it when close)
-                    Vector2 direction = targetCenter - Projectile.Center;
-                    direction.Normalize();
-                    direction *= speed;
-                    Projectile.spriteDirection = Math.Sign(targetCenter.X - Projectile.Center.X);
+                    Vector2 target = targetCenter;
+                    Vector2 toTarget = target - Projectile.Center;
 
-                    Projectile.velocity = (Projectile.velocity * (inertia - 1) + direction) / inertia;
+                    Projectile.ai[0]++;
+
+                    // Hover briefly, then dash toward the target.
+                    float desiredSpeed;
+
+                    if (Projectile.ai[0] < 45f)
+                    {
+                        float angle = Projectile.ai[0] * 0.08f;
+                        toTarget += new Vector2(
+                            (float)Math.Sin(angle),
+                            (float)Math.Cos(angle)
+                        ) * 32f;
+
+                        desiredSpeed = 2.5f;
+                    }
+                    else if (Projectile.ai[0] < 70f)
+                    {
+                        desiredSpeed = 0f;
+                    }
+                    else if (Projectile.ai[0] < 115f)
+                    {
+                        desiredSpeed = 8f;
+                    }
+                    else
+                    {
+                        Projectile.ai[0] = 0f;
+                        desiredSpeed = 3f;
+                    }
+
+                    if (toTarget.LengthSquared() > 0.001f)
+                        toTarget.Normalize();
+
+                    Projectile.velocity = Vector2.Lerp(
+                        Projectile.velocity,
+                        toTarget * desiredSpeed,
+                        Projectile.ai[0] < 70f ? 0.08f : 0.15f
+                    );
+
+                    Projectile.rotation = Projectile.velocity.ToRotation();
+                    Projectile.spriteDirection = Projectile.direction;
                 }
             }
             else
@@ -158,7 +249,7 @@ namespace ShadowlightMod.Projectiles.Summons
                 else
                 {
                     // Slow down the minion if closer to the player
-                    speed = 4f;
+                    speed = 6f;
                     inertia = 80f;
                 }
 
@@ -170,6 +261,7 @@ namespace ShadowlightMod.Projectiles.Summons
                     vectorToIdlePosition.Normalize();
                     vectorToIdlePosition *= speed;
                     Projectile.spriteDirection = Math.Sign(vectorToIdlePosition.X);
+                    Projectile.velocity = vectorToIdlePosition;
                 }
             }
         }
