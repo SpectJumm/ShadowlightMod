@@ -4,7 +4,9 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-
+using ShadowlightMod.Particles;
+using Terraria.DataStructures;
+using ShadowlightMod.Projectiles.Misc;
 
 namespace ShadowlightMod.Projectiles.Magic
 {
@@ -52,7 +54,8 @@ namespace ShadowlightMod.Projectiles.Magic
 
             if (FangsOpen > 46)
             { // If the bottom jaw hits the top jaw, kill it immediately to prevent it from hitting multiple times
-
+                Main.NewText("insert explosion here");
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Fireball>(), Projectile.damage * 3, 0f, Main.myPlayer);
                 Projectile.Kill();
             }
         }

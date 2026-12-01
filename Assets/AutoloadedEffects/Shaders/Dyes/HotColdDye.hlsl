@@ -20,7 +20,7 @@ float4 HotColdDye(float4 sampleColor : COLOR0, float2 coords : TEXCOORD0) : COLO
 {
     float4 color = tex2D(uImage0, coords);
     
-    sampleColor = float4(abs(sin(uTime)), 0.0, abs(cos(uTime)), 1.0);
+    sampleColor = float4(abs(sin(uTime + 1)), 0.0, abs(cos(uTime + 1)), 1.0);
 
     return color * sampleColor * uOpacity;
 }

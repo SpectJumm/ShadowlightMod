@@ -52,11 +52,13 @@ namespace ShadowlightMod.NPCs.Enemies
                 {
                     Charge -= 5;
                 }
+                NPC.damage = 30;
             }
             else if (Charge > 300)
             {
                 NPC.dontTakeDamage = true;
                 NPC.velocity.X = 2.7f * NPC.direction;
+                NPC.damage = 60;
             }
             if (Charge > 500)
             {

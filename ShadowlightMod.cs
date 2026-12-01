@@ -49,9 +49,6 @@ namespace ShadowlightMod
                 Filters.Scene["ShadowlightMod:FirstScreenShader"].GetShader().UseColor(Color.Yellow); // controls tint color
                 Filters.Scene["ShadowlightMod:FirstScreenShader"].GetShader().UseOpacity(0.3f); // controls tint intensity
 
-                // Asset<Effect> BWShader = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/BWShader");
-                // Filters.Scene["ShadowlightMod:BWShader"] = new Filter(new ScreenShaderData(BWShader, "BWShader"), EffectPriority.VeryHigh);
-                
                 Asset<Effect> HotColdAlternation = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/HotColdAlternation");
                 Filters.Scene["ShadowlightMod:HotColdAlternation"] = new Filter(new ScreenShaderData(HotColdAlternation, "HotColdAlternation"), EffectPriority.VeryHigh);
                 Filters.Scene["ShadowlightMod:HotColdAlternation"].GetShader().UseOpacity(1.0f); // controls tint intensity
@@ -61,6 +58,10 @@ namespace ShadowlightMod
                 Filters.Scene["ShadowlightMod:SinewaveDistortion"].GetShader().UseIntensity(0.2f);
                 Filters.Scene["ShadowlightMod:SinewaveDistortion"].GetShader().UseOpacity(1.0f);
                 Filters.Scene["ShadowlightMod:SinewaveDistortion"].GetShader().UseImage(Assets.Request<Texture2D>("Assets/Textures/Noise/JermaNoise"));
+
+                Asset<Effect> ShockwaveEffect = Assets.Request<Effect>("Assets/AutoloadedEffects/Shaders/OverlayModifiers/ShockwaveEffect");
+                Filters.Scene["Shockwave"] = new Filter(new ScreenShaderData(ShockwaveEffect, "ShockwaveEffect"), EffectPriority.VeryHigh);
+            
             }
             #endregion Shaders
         }

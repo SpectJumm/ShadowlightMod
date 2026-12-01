@@ -67,7 +67,7 @@ namespace ShadowlightMod.NPCs.Bosses.DeletedBlight
             switch ((int)CurrentAttack)
             {
                 case 0:
-                    DemonicAssault();
+                    FatalError();
                     break;
                 case 1:
                     LeapOfFaith();
@@ -227,6 +227,21 @@ namespace ShadowlightMod.NPCs.Bosses.DeletedBlight
             }
         }
 
+        private void FatalError()
+        {
+            Player targetPlayer = Main.player[NPC.target];
+            AttackTimer++;
+            Vector2 directionToTarget = targetPlayer.Center - NPC.Center;
+            directionToTarget.Normalize();
+            NPC.velocity = new Vector2(0,0);
+            if (AttackTimer == 1){ // AttackTimer will be 1 only at the start of the attack, so it spawns only one projectile
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0,0),ModContent.ProjectileType<FatalError>(), 300, 0f, -1, targetPlayer.whoAmI);
+            }
+            if (AttackTimer >= 7240)
+            {
+                NextAttack();
+            }
+        }
 
         private void NextAttack()
         {

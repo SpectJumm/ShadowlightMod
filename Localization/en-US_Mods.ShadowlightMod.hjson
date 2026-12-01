@@ -23,6 +23,10 @@ Projectiles: {
 	BubbleBombHoldout.DisplayName: Bubble Bomb Holdout
 	BubbleBombProjectile.DisplayName: Bubble Bomb Projectile
 	SlimePuppetClone.DisplayName: Slime Puppet Clone
+	EnergyExplosion.DisplayName: Energy Explosion
+	Fireball.DisplayName: Fireball
+	FatalError.DisplayName: Fatal Error
+	Shockwave.DisplayName: Shockwave
 }
 
 NPCs: {

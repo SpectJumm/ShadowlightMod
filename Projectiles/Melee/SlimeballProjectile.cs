@@ -27,8 +27,8 @@ namespace ShadowlightMod.Projectiles.Melee
 
         public override void SetDefaults()
         {
-            Projectile.width = 8; // The width of the projectile's hitbox.
-            Projectile.height = 8; // The height of the projectile's hitbox.
+            Projectile.width = 16; // The width of the projectile's hitbox.
+            Projectile.height = 16; // The height of the projectile's hitbox.
             Projectile.aiStyle = ProjAIStyleID.Yoyo; // The projectile's ai style. Yoyos use aiStyle 99 (ProjAIStyleID.Yoyo). A lot of yoyo code checks for this aiStyle to work properly.
 
             Projectile.friendly = true; // Player shot projectile. Does damage to enemies but not to friendly Town NPCs.
