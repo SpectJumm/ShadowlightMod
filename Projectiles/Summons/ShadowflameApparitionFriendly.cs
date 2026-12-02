@@ -3,7 +3,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
 using System;
-using Humanizer;
+using ShadowlightMod.Assets.DamageClasses;
 
 namespace ShadowlightMod.Projectiles.Summons
 {
@@ -23,7 +23,7 @@ namespace ShadowlightMod.Projectiles.Summons
             Projectile.timeLeft = 900;
             Projectile.friendly = true; // Only controls if it deals damage to enemies on contact (more on that later)
             Projectile.minion = true; // Declares this as a minion (has many effects)
-            Projectile.DamageType = DamageClass.Summon; // Declares the damage type (needed for it to deal damage)
+            Projectile.DamageType = ModContent.GetInstance<DisposableSummonClass>(); // Declares the damage type (needed for it to deal damage)
             Projectile.minionSlots = 0f; // It's a disposable summon, so I want it separate from minion slots
             Projectile.penetrate = 1; // Needed so the minion doesn't despawn on collision with enemies or tiles
             Projectile.tileCollide = false;

@@ -16,7 +16,7 @@
           "build/Krafs.Publicizer.targets": {}
         }
       },
-      "tModLoader/2026.9.3.1": {
+      "tModLoader/2026.10.3.1": {
         "type": "package",
         "compile": {
           "lib/net8.0/Basic.Reference.Assemblies.Net80.dll": {},
@@ -233,10 +233,10 @@
         "krafs.publicizer.nuspec"
       ]
     },
-    "tModLoader/2026.9.3.1": {
-      "sha512": "GaIs7fDmemz6SQhdsw0LcL9oFo5xK5TeBiwbGPytv5YyRUmFyzRlSlABT1XnQ3kuYc237N5IwI9rN3XtXWXBzQ==",
+    "tModLoader/2026.10.3.1": {
+      "sha512": "XrJjcgHJrTOmrwMZGp4onflcjeklHjCFaciLsqwdn2laFpuxmh2i5SRDMlhv4Dbx4twL80p5ehyMdtYMZ7YkkQ==",
       "type": "package",
-      "path": "tmodloader/2026.9.3.1",
+      "path": "tmodloader/2026.10.3.1",
       "files": [
         ".nupkg.metadata",
         "analyzers/dotnet/cs/tModCodeAssist.CodeFixes.dll",
@@ -397,7 +397,7 @@
         "lib/net8.0/tModLoader.xml",
         "lib/net8.0/tModPorter.dll",
         "lib/net8.0/tModPorter.pdb",
-        "tmodloader.2026.9.3.1.nupkg.sha512",
+        "tmodloader.2026.10.3.1.nupkg.sha512",
         "tmodloader.nuspec"
       ]
     }
@@ -405,7 +405,7 @@
   "projectFileDependencyGroups": {
     "net8.0": [
       "Krafs.Publicizer >= 2.3.0",
-      "tModLoader >= 2026.9.3.1"
+      "tModLoader >= 2026.10.3.1"
     ]
   },
   "packageFolders": {
@@ -461,7 +461,7 @@
             "include": "Compile, Build, Native, ContentFiles, Analyzers, BuildTransitive",
             "suppressParent": "All",
             "target": "Package",
-            "version": "[2026.9.3.1, )"
+            "version": "[2026.10.3.1, )"
           }
         },
         "imports": [

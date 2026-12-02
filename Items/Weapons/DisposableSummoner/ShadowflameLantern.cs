@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ShadowlightMod.Projectiles.Summons;
+using ShadowlightMod.Assets.DamageClasses;
 namespace ShadowlightMod.Items.Weapons.DisposableSummoner
 {
 
@@ -21,7 +22,7 @@ namespace ShadowlightMod.Items.Weapons.DisposableSummoner
             Item.mana = 0;
             Item.useTime = 30;
             Item.useAnimation = 30;
-            Item.DamageType = DamageClass.Summon;
+            Item.DamageType = ModContent.GetInstance<DisposableSummonClass>();
             Item.useStyle = ItemUseStyleID.RaiseLamp;
             Item.consumable = false;
             Item.noMelee = true;
@@ -31,7 +32,7 @@ namespace ShadowlightMod.Items.Weapons.DisposableSummoner
         {
             if (player.whoAmI == Main.myPlayer)
             {
-                Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameApparitionFriendly>(), 0, 0f, player.whoAmI);
+                Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center + new Vector2(1,0), Vector2.Zero, ModContent.ProjectileType<ShadowflameApparitionFriendly>(), 0, 0f, player.whoAmI);
             }
             return true;
         }

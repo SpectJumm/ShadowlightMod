@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj": {}
+    "C:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj": {}
   },
   "projects": {
-    "c:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj": {
+    "C:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj",
+        "projectUniqueName": "C:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj",
         "projectName": "ShadowlightMod",
-        "projectPath": "c:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj",
+        "projectPath": "C:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\ShadowlightMod.csproj",
         "packagesPath": "C:\\Users\\jonas\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\obj\\",
+        "outputPath": "C:\\Users\\jonas\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\ShadowlightMod\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\jonas\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -54,7 +54,7 @@
               "include": "Compile, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
-              "version": "[2026.9.3.1, )"
+              "version": "[2026.10.3.1, )"
             }
           },
           "imports": [
