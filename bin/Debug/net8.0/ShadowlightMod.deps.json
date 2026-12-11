@@ -8,16 +8,12 @@
     ".NETCoreApp,Version=v8.0": {
       "ShadowlightMod/1.0.0": {
         "dependencies": {
-          "Krafs.Publicizer": "2.3.0",
-          "tModLoader": "2026.9.3.1",
           "Daybreak": "1.0.0.0"
         },
         "runtime": {
           "ShadowlightMod.dll": {}
         }
       },
-      "Krafs.Publicizer/2.3.0": {},
-      "tModLoader/2026.9.3.1": {},
       "Daybreak/1.0.0.0": {
         "runtime": {
           "Daybreak.dll": {
@@ -33,20 +29,6 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
-    },
-    "Krafs.Publicizer/2.3.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-DjktTgctwxUMhMkWKrRECer3LR1lHzanCOlE4mpinAiY8SfWJq4DG/QitP5h1A+WBjyWHzQSOG+204i3VpO1FA==",
-      "path": "krafs.publicizer/2.3.0",
-      "hashPath": "krafs.publicizer.2.3.0.nupkg.sha512"
-    },
-    "tModLoader/2026.9.3.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-GaIs7fDmemz6SQhdsw0LcL9oFo5xK5TeBiwbGPytv5YyRUmFyzRlSlABT1XnQ3kuYc237N5IwI9rN3XtXWXBzQ==",
-      "path": "tmodloader/2026.9.3.1",
-      "hashPath": "tmodloader.2026.9.3.1.nupkg.sha512"
     },
     "Daybreak/1.0.0.0": {
       "type": "reference",

@@ -262,3 +262,5 @@ WorldGen: {
 	HemmoriteOrePassMessage: Mods.ShadowlightMod.WorldGen.HemmoriteOrePassMessage
 	BlessedWithHemmoriteOreMessage: Your world bleeds
 }
+
+DamageClasses.DisposableSummonClass.DisplayName: Disposable Summon Class
